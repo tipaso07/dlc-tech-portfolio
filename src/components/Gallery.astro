@@ -51,9 +51,8 @@ const hasFilm = existsSync('public/media/coleccion/recorrido.mp4');
   .caption a,article a {color:#eac49b;text-decoration:underline}
   #project-list {max-width:60rem;margin:auto;padding:2rem}
   article {padding:2rem 0;border-top:1px solid #c89b6866}
-  @media(min-width:761px) and (prefers-reduced-motion:no-preference) {
-    .journey[data-motion] {height:215svh}
-    [data-motion] .stage {height:100svh;position:sticky;top:0;padding:0}
+  :global(html[data-tour]) {
+    & .stage {min-height:100dvh;padding:1rem 0 4rem}
     [data-motion] .lectern,[data-motion] .vault {display:block}
     [data-motion] .lectern {opacity:var(--atril,1)}
     [data-motion] .vault {opacity:var(--vault,0)}
@@ -67,31 +66,34 @@ const hasFilm = existsSync('public/media/coleccion/recorrido.mp4');
   const journey = document.querySelector<HTMLElement>('.journey')!;
   const links = journey.querySelector<HTMLElement>('.mounted')!;
   const caption = journey.querySelector<HTMLElement>('.caption')!;
-  const animated = matchMedia('(min-width:761px) and (prefers-reduced-motion:no-preference)');
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
   const film = journey.querySelector('video');
   journey.dataset.motion = '';
   const clamp = (v:number) => Math.max(0,Math.min(1,v));
+  let p = 0;
   function update() {
-    const p = clamp(-journey.getBoundingClientRect().top / Math.max(1,journey.offsetHeight-window.innerHeight));
     const fade = clamp((p-.35)/.5);
     journey.style.setProperty('--atril',String(1-clamp(p/.37)));
     journey.style.setProperty('--vault',String(1-fade));
     journey.style.setProperty('--caption',String(clamp((p-.68)/.17)));
     journey.style.setProperty('--zoom',String(1-.045*Math.sin(Math.PI*fade)));
-    links.inert = caption.inert = animated.matches && p < .82;
-    if (film && animated.matches && Number.isFinite(film.duration) && !film.error) {
+    links.inert = caption.inert = p < .82;
+    if (film && !reduced.matches && Number.isFinite(film.duration) && !film.error) {
       journey.dataset.film = '';
       const time = clamp(p/.88)*Math.max(0,film.duration-1/24);
       if (!film.seeking && Math.abs(film.currentTime-time) >= 1/48) film.currentTime=time;
       journey.style.setProperty('--film',String(1-clamp((p-.88)/.05)));
       links.inert = caption.inert = p < .93;
     }
+    if (reduced.matches) delete journey.dataset.film;
   }
   film?.addEventListener('loadeddata',update);
   film?.addEventListener('seeked',update);
   film?.addEventListener('error',() => {delete journey.dataset.film; update()});
-  animated.addEventListener('change',update);
-  addEventListener('resize',update);
-  addEventListener('scroll',update,{passive:true});
+  reduced.addEventListener('change',update);
+  addEventListener('museum-progress',event => {
+    p = (event as CustomEvent<number>).detail;
+    update();
+  });
   update();
 </script>

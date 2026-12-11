@@ -15,4 +15,3 @@ npm install
 npm run dev
 ```
 
-`PROJECT_CONTEXT.md` se mantiene fuera del repositorio público: contiene notas privadas y no debe versionarse sin autorización explícita.
