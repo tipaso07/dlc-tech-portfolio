@@ -32,7 +32,6 @@ const year = new Date().getFullYear();
               <p class="tagline" data-i18n="tagline">I build digital experiences<br />with purpose.</p>
               <div class="hero-actions">
                 <a class="button button-primary" href="#perfil" data-i18n="about">About me</a>
-                <a class="button button-secondary" href="#contacto" data-i18n="contact">Contact</a>
               </div>
             </div>
           </div>
@@ -56,7 +55,6 @@ const year = new Date().getFullYear();
         </div>
       </section></div>
       <Gallery />
-      <section id="contacto" class="content-section contact-section"><p class="section-label">03 / CONTACTO</p><div class="content-grid"><h2>Hablemos de algo<br /><em>bien hecho.</em></h2><p>El canal de contacto se habilitará próximamente.</p></div></section>
       <footer>© {year} Sebastián Gabriel Díaz De la Cruz</footer>
     </main>
     <nav class="tour-controls" aria-label="Museum">
@@ -106,9 +104,7 @@ const year = new Date().getFullYear();
   .tour-controls button {font:1.4rem Georgia;color:#f6e7d6;background:none;border:none;width:2.75rem;height:2.75rem;cursor:pointer}
   .tour-controls button:disabled {opacity:.32;cursor:default}
   :global(html[data-tour]) footer {display:none}
-  :global(html[data-tour="contacto"]) footer {display:block;position:fixed;bottom:4.5rem;left:0}
   :global(html[data-tour]) .intro-panel {padding-bottom:5rem}
-  :global(html[data-tour]) .contact-section {align-content:center}
   @media(prefers-reduced-motion:no-preference) {
     :global(html[data-tour="perfil"]) .profile {animation:profile-reveal .42s ease-out}
     @keyframes profile-reveal {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

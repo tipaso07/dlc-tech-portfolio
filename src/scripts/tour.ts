@@ -3,7 +3,6 @@ const stage = document.querySelector<HTMLElement>('.journey')!;
 const panels = [byId('inicio'), byId('perfil'), stage];
 const archive = document.getElementById('project-list');
 if (archive) panels.push(archive);
-panels.push(byId('contacto'));
 
 const stops = [
   { id: 'inicio', panel: panels[0], progress: 0 },
@@ -12,7 +11,6 @@ const stops = [
   { id: 'boveda', panel: stage, progress: .39 },
   { id: 'proyectos', panel: stage, progress: 1 },
   ...(archive ? [{ id: 'project-list', panel: archive, progress: 1 }] : []),
-  { id: 'contacto', panel: byId('contacto'), progress: 1 },
 ];
 const previous = byId('tour-back') as HTMLButtonElement;
 const next = byId('tour-next') as HTMLButtonElement;
